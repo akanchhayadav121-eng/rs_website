@@ -1,0 +1,43 @@
+.theme-surface { background: var(--surface); }
+.theme-surface-muted { background: var(--surface-muted); }
+
+.theme-hero {
+  background: linear-gradient(135deg, rgba(23, 70, 162, 0.95), rgba(31, 99, 207, 0.92));
+  color: #fff;
+}
+
+.theme-accent { color: var(--accent); }
+.theme-primary { color: var(--primary); }
+
+.theme-ring {
+  box-shadow: 0 0 0 4px rgba(23, 70, 162, 0.12);
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.badge-outline {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.theme-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  border: none;
+  margin: 16px 0;
+}
+
+.theme-text-muted {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+}

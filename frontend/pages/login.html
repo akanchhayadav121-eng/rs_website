@@ -1,0 +1,41 @@
+<section class="page-shell auth-shell">
+  <div class="auth-hero card">
+    <div class="badge badge-outline">Portal access</div>
+    <h1 style="margin: 12px 0 8px; font-size: 2rem;">Choose the experience that fits your role.</h1>
+    <p class="auth-subtitle">Super Admin, Admin, Management, Franchise, Student, and Library users each see a tailored dashboard and workflow.</p>
+    <div class="auth-steps mt-1">
+      <div class="auth-step">1. Sign in with your institute credentials.</div>
+      <div class="auth-step">2. Access your personalized dashboard and operations.</div>
+      <div class="auth-step">3. Move between admissions, exams, reports, and library workflows with no friction.</div>
+    </div>
+  </div>
+
+  <div class="auth-card card">
+    <h2 style="margin-top: 0;">Secure login</h2>
+    <form data-login-form>
+      <div class="field-row">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required />
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+      <div class="field-row mt-1">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <div class="field-error" data-error-for="password"></div>
+      </div>
+      <div class="field-row mt-1">
+        <label for="login-role">Choose role</label>
+        <select id="login-role" name="role">
+          <option value="student">Student</option>
+          <option value="super_admin">Super Admin</option>
+          <option value="admin">Admin</option>
+          <option value="management">Management</option>
+          <option value="franchise">Franchise</option>
+          <option value="library">Library</option>
+        </select>
+      </div>
+      <button class="btn btn-primary mt-1" type="submit">Continue</button>
+      <div id="form-status" class="alert info mt-1">Use your institute credentials or continue in demo mode when the backend is unavailable.</div>
+    </form>
+  </div>
+</section>

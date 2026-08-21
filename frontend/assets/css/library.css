@@ -1,0 +1,128 @@
+.library-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.library-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.library-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.library-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.library-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.library-search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-search .btn {
+  flex-shrink: 0;
+}
+
+.resource-list {
+  display: grid;
+  gap: 12px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.resource-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  transition: background var(--transition), border-color var(--transition);
+  gap: 12px;
+}
+
+.resource-item:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+.resource-item strong {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.resource-item .muted {
+  font-size: 0.85rem;
+}
+
+.library-stats {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.library-stat {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.library-stat .stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.library-stat .stat-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.library-sidebar-section {
+  margin-bottom: 18px;
+}
+
+.library-sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+.library-sidebar-section h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+  .resource-list {
+    max-height: none;
+  }
+}

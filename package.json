@@ -1,0 +1,22 @@
+{
+  "name": "rs-digital-erp",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "db:generate": "pnpm --filter @rs-digital/api exec prisma generate",
+    "db:migrate": "pnpm --filter @rs-digital/api exec prisma migrate dev",
+    "db:seed": "pnpm --filter @rs-digital/api exec prisma db seed",
+    "db:studio": "pnpm --filter @rs-digital/api exec prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

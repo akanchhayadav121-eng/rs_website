@@ -1,0 +1,56 @@
+<div id="app-loader" class="loader-overlay hidden" role="status" aria-live="polite" aria-label="Loading application">
+  <div class="loader-spinner">
+    <div class="spinner-ring"></div>
+    <div class="spinner-ring"></div>
+    <div class="spinner-ring"></div>
+  </div>
+  <p class="loader-text">Loading RS Digital ERP…</p>
+</div>
+<style>
+  .loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 9999;
+  }
+  .loader-spinner {
+    position: relative;
+    width: 56px;
+    height: 56px;
+  }
+  .spinner-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary);
+    animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+  .spinner-ring:nth-child(2) {
+    inset: 6px;
+    border-top-color: var(--accent);
+    animation-delay: -0.15s;
+    animation-duration: 1s;
+  }
+  .spinner-ring:nth-child(3) {
+    inset: 12px;
+    border-top-color: var(--primary-2);
+    animation-delay: -0.3s;
+    animation-duration: 0.8s;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .loader-text {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>

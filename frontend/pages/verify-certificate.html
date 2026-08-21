@@ -1,0 +1,29 @@
+<section class="page-shell">
+  <div class="page-intro">
+    <div>
+      <h1>Verify certificate</h1>
+      <p>Confirm the authenticity of a certificate using the public verification endpoint.</p>
+    </div>
+    <div class="badge primary">Public verification</div>
+  </div>
+  <div class="grid two">
+    <div class="card form-card">
+      <form id="certificate-form">
+        <div class="field-row">
+          <label for="certificate-code">Verification code</label>
+          <input id="certificate-code" name="code" type="text" required data-error-for="code" />
+          <div class="field-error" data-error-for="code"></div>
+        </div>
+        <button class="btn btn-primary mt-1" type="submit">Verify</button>
+        <div id="certificate-output" class="alert info mt-1">Enter the verification code to continue.</div>
+      </form>
+    </div>
+    <div class="card content-block">
+      <h3>What to expect</h3>
+      <div class="card-list">
+        <div class="card-item"><h4>Fast lookup</h4><p>The public verification endpoint validates the code and returns student and course details.</p></div>
+        <div class="card-item"><h4>Secure by design</h4><p>Only active certificates are returned for public verification.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

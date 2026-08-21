@@ -1,0 +1,29 @@
+<section class="page-shell">
+  <div class="page-intro">
+    <div>
+      <h1>Verify student</h1>
+      <p>Use the public verification endpoint to confirm a learner record using a shared validation code.</p>
+    </div>
+    <div class="badge success">Student verification</div>
+  </div>
+  <div class="grid two">
+    <div class="card form-card">
+      <form id="student-form">
+        <div class="field-row">
+          <label for="student-code">Verification code</label>
+          <input id="student-code" name="code" type="text" required data-error-for="code" />
+          <div class="field-error" data-error-for="code"></div>
+        </div>
+        <button class="btn btn-primary mt-1" type="submit">Verify</button>
+        <div id="student-output" class="alert info mt-1">Enter the student verification code to continue.</div>
+      </form>
+    </div>
+    <div class="card content-block">
+      <h3>How it helps</h3>
+      <div class="card-list">
+        <div class="card-item"><h4>Streamlined onboarding</h4><p>Quickly verify admitted learners before moving them into your next workflow.</p></div>
+        <div class="card-item"><h4>Trusted records</h4><p>Reduce duplicate entry and improve confidence across admin and support teams.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

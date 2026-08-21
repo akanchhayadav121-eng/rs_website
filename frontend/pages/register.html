@@ -1,0 +1,54 @@
+<section class="page-shell">
+  <div class="page-intro">
+    <div>
+      <h1>Create an account</h1>
+      <p>Register for a student portal, parent access, or staff account as a new user.</p>
+    </div>
+    <div class="badge warning">Registration open</div>
+  </div>
+  <div class="card form-card">
+    <form id="register-form">
+      <div class="form-row">
+        <div class="field-row">
+          <label for="reg-firstName">First name</label>
+          <input id="reg-firstName" name="firstName" type="text" required data-error-for="firstName" />
+          <div class="field-error" data-error-for="firstName"></div>
+        </div>
+        <div class="field-row">
+          <label for="reg-lastName">Last name</label>
+          <input id="reg-lastName" name="lastName" type="text" required data-error-for="lastName" />
+          <div class="field-error" data-error-for="lastName"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field-row">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" required data-error-for="email" />
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="field-row">
+          <label for="reg-phone">Phone</label>
+          <input id="reg-phone" name="phone" type="tel" required data-error-for="phone" />
+          <div class="field-error" data-error-for="phone"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password" required minlength="6" data-error-for="password" />
+        <div class="field-error" data-error-for="password"></div>
+      </div>
+      <div class="field-row">
+        <label for="reg-role">Role</label>
+        <select id="reg-role" name="role" required data-error-for="role">
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+          <option value="management">Management</option>
+          <option value="franchise">Franchise</option>
+          <option value="library">Library</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary mt-1">Create account</button>
+      <div id="register-status" class="alert info mt-1">Registration will be confirmed via email.</div>
+    </form>
+  </div>
+</section>

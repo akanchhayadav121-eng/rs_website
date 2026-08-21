@@ -1,0 +1,293 @@
+===== RS DIGITAL ERP AUDIT =====
+Generated: 08/13/2026 07:22:17
+Root: C:\Users\RS\OneDrive\Desktop\RS-Digital-ERP-UPDATED
+
+
+===== PACKAGE.JSON =====
+{
+  "name": "rs-digital-erp",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "db:generate": "pnpm --filter @rs-digital/api exec prisma generate",
+    "db:migrate": "pnpm --filter @rs-digital/api exec prisma migrate dev",
+    "db:seed": "pnpm --filter @rs-digital/api exec prisma db seed",
+    "db:studio": "pnpm --filter @rs-digital/api exec prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
+
+===== PNPM-WORKSPACE.YAML =====
+packages:
+  - "apps/*"
+  - "packages/*"
+
+===== TURBO.JSON =====
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    }
+  }
+}
+
+===== IMPORTANT PROJECT FILES =====
+\.env.example | 2188 bytes
+\.github\workflows\ci.yml | 712 bytes
+\.gitignore | 383 bytes
+\.vscode\extensions.json | 78 bytes
+\apps\api\.env | 849 bytes
+\apps\api\.env.example | 863 bytes
+\apps\api\nest-cli.json | 179 bytes
+\apps\api\package.json | 1675 bytes
+\apps\api\prisma\schema.prisma | 15793 bytes
+\apps\api\prisma\seed\seed.ts | 12343 bytes
+\apps\api\src\app.module.ts | 1709 bytes
+\apps\api\src\common\decorators\auth.decorator.ts | 435 bytes
+\apps\api\src\common\decorators\user.decorator.ts | 411 bytes
+\apps\api\src\common\filters\global-exception.filter.ts | 2260 bytes
+\apps\api\src\common\guards\jwt-auth.guard.ts | 868 bytes
+\apps\api\src\common\guards\permissions.guard.ts | 1281 bytes
+\apps\api\src\common\interceptors\transform.interceptor.ts | 1266 bytes
+\apps\api\src\common\pipes\zod-validation.pipe.ts | 645 bytes
+\apps\api\src\infrastructure\mail\mail.module.ts | 209 bytes
+\apps\api\src\infrastructure\mail\mail.service.ts | 2188 bytes
+\apps\api\src\infrastructure\prisma\prisma.module.ts | 219 bytes
+\apps\api\src\infrastructure\prisma\prisma.service.ts | 363 bytes
+\apps\api\src\infrastructure\redis\redis.module.ts | 214 bytes
+\apps\api\src\infrastructure\redis\redis.service.ts | 1019 bytes
+\apps\api\src\infrastructure\whatsapp\whatsapp.module.ts | 229 bytes
+\apps\api\src\infrastructure\whatsapp\whatsapp.service.ts | 2698 bytes
+\apps\api\src\main.ts | 1756 bytes
+\apps\api\src\modules\audit\audit.controller.ts | 723 bytes
+\apps\api\src\modules\audit\audit.module.ts | 285 bytes
+\apps\api\src\modules\audit\audit.service.ts | 1561 bytes
+\apps\api\src\modules\auth\auth.controller.ts | 3318 bytes
+\apps\api\src\modules\auth\auth.module.ts | 897 bytes
+\apps\api\src\modules\auth\auth.service.ts | 6906 bytes
+\apps\api\src\modules\auth\jwt.strategy.ts | 753 bytes
+\apps\api\src\modules\cms\cms.controller.ts | 6310 bytes
+\apps\api\src\modules\cms\cms.module.ts | 321 bytes
+\apps\api\src\modules\cms\cms.service.ts | 11452 bytes
+\apps\api\src\modules\content\content.controller.ts | 1285 bytes
+\apps\api\src\modules\content\content.module.ts | 313 bytes
+\apps\api\src\modules\content\content.service.ts | 3020 bytes
+\apps\api\src\modules\health\health.controller.ts | 948 bytes
+\apps\api\src\modules\health\health.module.ts | 182 bytes
+\apps\api\src\modules\notifications\notifications.controller.ts | 1015 bytes
+\apps\api\src\modules\notifications\notifications.gateway.ts | 1946 bytes
+\apps\api\src\modules\notifications\notifications.module.ts | 516 bytes
+\apps\api\src\modules\notifications\notifications.service.ts | 1367 bytes
+\apps\api\src\modules\rbac\rbac.controller.ts | 1846 bytes
+\apps\api\src\modules\rbac\rbac.module.ts | 323 bytes
+\apps\api\src\modules\rbac\rbac.service.ts | 3633 bytes
+\apps\api\src\modules\students\students.controller.ts | 2907 bytes
+\apps\api\src\modules\students\students.module.ts | 442 bytes
+\apps\api\src\modules\students\students.service.ts | 8055 bytes
+\apps\api\src\modules\users\users.controller.ts | 2089 bytes
+\apps\api\src\modules\users\users.module.ts | 528 bytes
+\apps\api\src\modules\users\users.service.ts | 5370 bytes
+\apps\api\tsconfig.json | 666 bytes
+\apps\web\.env.example | 132 bytes
+\apps\web\.env.local | 132 bytes
+\apps\web\next.config.ts | 272 bytes
+\apps\web\next-env.d.ts | 268 bytes
+\apps\web\package.json | 915 bytes
+\apps\web\postcss.config.js | 89 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\audit-logs\page.tsx | 2023 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\banners\page.tsx | 2784 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\courses\page.tsx | 4005 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\email-templates\page.tsx | 3439 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\feature-flags\page.tsx | 1604 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\menus\page.tsx | 4363 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\pages\[slug]\edit\page.tsx | 3654 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\pages\new\page.tsx | 2959 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\pages\page.tsx | 2270 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\roles\page.tsx | 6047 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\settings\page.tsx | 3843 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\students\page.tsx | 10029 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\users\page.tsx | 7618 bytes
+\apps\web\src\app\(dashboard)\dashboard\admin\whatsapp\page.tsx | 2651 bytes
+\apps\web\src\app\(dashboard)\dashboard\franchise\page.tsx | 1170 bytes
+\apps\web\src\app\(dashboard)\dashboard\librarian\page.tsx | 1155 bytes
+\apps\web\src\app\(dashboard)\dashboard\page.tsx | 1091 bytes
+\apps\web\src\app\(dashboard)\dashboard\principal\page.tsx | 1169 bytes
+\apps\web\src\app\(dashboard)\dashboard\settings\profile\page.tsx | 4489 bytes
+\apps\web\src\app\(dashboard)\dashboard\student\page.tsx | 1125 bytes
+\apps\web\src\app\(dashboard)\dashboard\teacher\page.tsx | 1161 bytes
+\apps\web\src\app\(dashboard)\dashboard\unauthorized\page.tsx | 434 bytes
+\apps\web\src\app\(dashboard)\layout.tsx | 219 bytes
+\apps\web\src\app\(public)\[slug]\page.tsx | 1243 bytes
+\apps\web\src\app\(public)\about\page.tsx | 3024 bytes
+\apps\web\src\app\(public)\admission\page.tsx | 3425 bytes
+\apps\web\src\app\(public)\blog\[slug]\page.tsx | 1166 bytes
+\apps\web\src\app\(public)\blog\page.tsx | 1421 bytes
+\apps\web\src\app\(public)\contact\page.tsx | 1640 bytes
+\apps\web\src\app\(public)\courses\[slug]\page.tsx | 1650 bytes
+\apps\web\src\app\(public)\courses\page.tsx | 1489 bytes
+\apps\web\src\app\(public)\events\[slug]\page.tsx | 1269 bytes
+\apps\web\src\app\(public)\events\page.tsx | 1498 bytes
+\apps\web\src\app\(public)\forgot-password\page.tsx | 2576 bytes
+\apps\web\src\app\(public)\franchise\page.tsx | 3338 bytes
+\apps\web\src\app\(public)\gallery\page.tsx | 1251 bytes
+\apps\web\src\app\(public)\layout.tsx | 356 bytes
+\apps\web\src\app\(public)\library\page.tsx | 4517 bytes
+\apps\web\src\app\(public)\login\page.tsx | 2942 bytes
+\apps\web\src\app\(public)\notice\page.tsx | 1455 bytes
+\apps\web\src\app\(public)\online-exam\page.tsx | 3168 bytes
+\apps\web\src\app\(public)\page.tsx | 3364 bytes
+\apps\web\src\app\(public)\register\page.tsx | 3743 bytes
+\apps\web\src\app\(public)\reset-password\page.tsx | 414 bytes
+\apps\web\src\app\(public)\reset-password\reset-password-form.tsx | 3195 bytes
+\apps\web\src\app\(public)\result\page.tsx | 2300 bytes
+\apps\web\src\app\(public)\verify-certificate\page.tsx | 2766 bytes
+\apps\web\src\app\(public)\verify-student\page.tsx | 2993 bytes
+\apps\web\src\app\globals.css | 1473 bytes
+\apps\web\src\app\layout.tsx | 796 bytes
+\apps\web\src\app\providers.tsx | 582 bytes
+\apps\web\src\components\dashboard\role-dashboard.tsx | 1623 bytes
+\apps\web\src\components\layout\dashboard-shell.tsx | 5998 bytes
+\apps\web\src\components\layout\public-header-footer.tsx | 3167 bytes
+\apps\web\src\components\notification-bell.tsx | 3785 bytes
+\apps\web\src\components\theme-provider.tsx | 1267 bytes
+\apps\web\src\lib\api-client.ts | 12990 bytes
+\apps\web\src\middleware.ts | 1014 bytes
+\apps\web\src\stores\auth-store.ts | 1828 bytes
+\apps\web\tailwind.config.ts | 1186 bytes
+\apps\web\tsconfig.json | 638 bytes
+\apps\web\tsconfig.tsbuildinfo | 169553 bytes
+\backend\.env | 0 bytes
+\backend\config\db.js | 0 bytes
+\backend\config\serverConfig.js | 0 bytes
+\backend\controllers\authController.js | 0 bytes
+\backend\controllers\courseController.js | 0 bytes
+\backend\controllers\feeController.js | 0 bytes
+\backend\controllers\franchiseController.js | 0 bytes
+\backend\controllers\libraryController.js | 0 bytes
+\backend\controllers\studentController.js | 0 bytes
+\backend\controllers\teacherController.js | 0 bytes
+\backend\controllers\websiteController.js | 0 bytes
+\backend\middleware\authMiddleware.js | 0 bytes
+\backend\middleware\uploadMiddleware.js | 0 bytes
+\backend\models\Course.js | 0 bytes
+\backend\models\Fee.js | 0 bytes
+\backend\models\Franchise.js | 0 bytes
+\backend\models\Library.js | 0 bytes
+\backend\models\Student.js | 0 bytes
+\backend\models\Teacher.js | 0 bytes
+\backend\models\User.js | 0 bytes
+\backend\package.json | 0 bytes
+\backend\routes\authRoutes.js | 0 bytes
+\backend\routes\courseRoutes.js | 0 bytes
+\backend\routes\feeRoutes.js | 0 bytes
+\backend\routes\franchiseRoutes.js | 0 bytes
+\backend\routes\libraryRoutes.js | 0 bytes
+\backend\routes\studentRoutes.js | 0 bytes
+\backend\routes\teacherRoutes.js | 0 bytes
+\backend\routes\websiteRoutes.js | 0 bytes
+\backend\server.js | 0 bytes
+\dashboard\admin\index.html | 0 bytes
+\dashboard\franchise\index.html | 0 bytes
+\dashboard\library\index.html | 0 bytes
+\dashboard\management\index.html | 0 bytes
+\dashboard\student\index.html | 0 bytes
+\dashboard\super-admin\index.html | 0 bytes
+\docker\docker-compose.yml | 2028 bytes
+\docker\Dockerfile.api | 1001 bytes
+\docker\Dockerfile.web | 1096 bytes
+\docs\API-ARCHITECTURE.md | 10496 bytes
+\docs\ARCHITECTURE.md | 19946 bytes
+\docs\CODING-STANDARDS.md | 11859 bytes
+\docs\DATABASE-PLANNING.md | 12629 bytes
+\docs\ENVIRONMENT.md | 6568 bytes
+\docs\FRONTEND-ARCHITECTURE.md | 14943 bytes
+\docs\ROADMAP.md | 9895 bytes
+\frontend\assets\css\admin.css | 1843 bytes
+\frontend\assets\css\dashboard.css | 2588 bytes
+\frontend\assets\css\library.css | 2078 bytes
+\frontend\assets\css\login.css | 2291 bytes
+\frontend\assets\css\responsive.css | 2990 bytes
+\frontend\assets\css\style.css | 3231 bytes
+\frontend\assets\css\theme.css | 942 bytes
+\frontend\assets\js\admin.js | 2955 bytes
+\frontend\assets\js\api.js | 5954 bytes
+\frontend\assets\js\dashboard.js | 5928 bytes
+\frontend\assets\js\library.js | 2861 bytes
+\frontend\assets\js\login.js | 3582 bytes
+\frontend\assets\js\script.js | 58 bytes
+\frontend\assets\js\validation.js | 2535 bytes
+\frontend\components\footer.html | 559 bytes
+\frontend\components\header.html | 1067 bytes
+\frontend\components\loader.html | 1386 bytes
+\frontend\components\navbar.html | 1005 bytes
+\frontend\components\sidebar.html | 1414 bytes
+\frontend\index.html | 1727 bytes
+\frontend\pages\about.html | 1801 bytes
+\frontend\pages\admission.html | 3123 bytes
+\frontend\pages\blog.html | 869 bytes
+\frontend\pages\contact.html | 1992 bytes
+\frontend\pages\courses.html | 1013 bytes
+\frontend\pages\franchise.html | 1884 bytes
+\frontend\pages\gallery.html | 1015 bytes
+\frontend\pages\home.html | 2964 bytes
+\frontend\pages\library.html | 1878 bytes
+\frontend\pages\login.html | 2084 bytes
+\frontend\pages\notice.html | 847 bytes
+\frontend\pages\online-exam.html | 1660 bytes
+\frontend\pages\register.html | 2391 bytes
+\frontend\pages\result.html | 1397 bytes
+\frontend\pages\verify-certificate.html | 1276 bytes
+\frontend\pages\verify-student.html | 1288 bytes
+\frontend\script.js | 16241 bytes
+\frontend\style.css | 10618 bytes
+\package.json | 642 bytes
+\package-lock.json | 4107 bytes
+\packages\shared\package.json | 354 bytes
+\packages\shared\src\constants\dashboard.ts | 2592 bytes
+\packages\shared\src\constants\index.ts | 2975 bytes
+\packages\shared\src\index.ts | 2430 bytes
+\packages\shared\src\schemas\auth.schema.ts | 1082 bytes
+\packages\shared\src\schemas\cms.schema.ts | 3289 bytes
+\packages\shared\src\schemas\rbac.schema.ts | 946 bytes
+\packages\shared\src\schemas\student.schema.ts | 1795 bytes
+\packages\shared\src\schemas\user.schema.ts | 1236 bytes
+\packages\shared\tsconfig.json | 491 bytes
+\packages\ui\package.json | 873 bytes
+\packages\ui\src\components\badge.tsx | 1082 bytes
+\packages\ui\src\components\button.tsx | 1794 bytes
+\packages\ui\src\components\card.tsx | 1551 bytes
+\packages\ui\src\components\input.tsx | 799 bytes
+\packages\ui\src\components\label.tsx | 542 bytes
+\packages\ui\src\components\layout.tsx | 2399 bytes
+\packages\ui\src\components\skeleton.tsx | 317 bytes
+\packages\ui\src\components\textarea.tsx | 745 bytes
+\packages\ui\src\index.ts | 631 bytes
+\packages\ui\src\lib\utils.ts | 175 bytes
+\packages\ui\tsconfig.json | 500 bytes
+\pnpm-lock.yaml | 212956 bytes
+\pnpm-workspace.yaml | 43 bytes
+\README.md | 2871 bytes
+\RS-DIGITAL-ERP-AUDIT.txt | 1295 bytes
+\turbo.json | 355 bytes

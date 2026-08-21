@@ -1,0 +1,71 @@
+<section class="page-shell">
+  <div class="page-intro">
+    <div>
+      <h1>Online admission</h1>
+      <p>Start a new learner profile with a guided intake form and instant acknowledgement.</p>
+    </div>
+    <div class="badge success">API-ready form</div>
+  </div>
+
+  <div class="grid two">
+    <div class="card form-card">
+      <form id="admission-form">
+        <div class="form-row">
+          <div class="field-row">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" type="text" required data-error-for="firstName" />
+            <div class="field-error" data-error-for="firstName"></div>
+          </div>
+          <div class="field-row">
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" type="text" required data-error-for="lastName" />
+            <div class="field-error" data-error-for="lastName"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required data-error-for="email" />
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+          <div class="field-row">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required data-error-for="phone" />
+            <div class="field-error" data-error-for="phone"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-row">
+            <label for="courseId">Preferred course</label>
+            <select id="courseId" name="courseId" required data-error-for="courseId">
+              <option value="">Loading courses…</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="preferredBatch">Preferred batch</label>
+            <input id="preferredBatch" name="preferredBatch" type="text" />
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="guardianName">Guardian name</label>
+          <input id="guardianName" name="guardianName" type="text" />
+        </div>
+        <div class="field-row">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary mt-1">Submit application</button>
+        <div id="admission-status" class="alert info mt-1">We will confirm receipt after submission.</div>
+      </form>
+    </div>
+
+    <div class="card content-block">
+      <h3>Admission checklist</h3>
+      <div class="card-list">
+        <div class="card-item"><h4>1. Share a valid contact number</h4><p>We use it for follow-up and slot confirmation.</p></div>
+        <div class="card-item"><h4>2. Choose a preferred course</h4><p>Pick the learning path that fits your goal.</p></div>
+        <div class="card-item"><h4>3. Keep documents ready</h4><p>We will review your application and reach out with the next steps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
